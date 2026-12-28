@@ -1,24 +1,22 @@
 {
     "name": "@bool-ts/xml",
-    "version": "1.0.1",
+    "version": "2.0.0",
     "author": "Trần Đức Tâm (Neo)",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/BoolTS/xml.git"
     },
-    "main": "dist/index.js",
-    "dependencies": {
-        "bun-types": "^1.1.29",
-        "undici-types": "^5.28.4"
-    },
+    "main": "./dist/index.cjs",
     "devDependencies": {
-        "@types/bun": "latest",
-        "typescript": "^5.6.2"
+        "@types/bun": "^1.5.0",
+        "mitata": "^1.0.34",
+        "typescript": "^5.6.2",
+        "xml-baseline": "npm:@bool-ts/xml@1.0.1"
     },
     "bugs": {
         "url": "https://github.com/BoolTS/xml/issues"
     },
-    "description": "To install dependencies:",
+    "description": "XML generator for BoolTS",
     "homepage": "https://github.com/BoolTS/xml#readme",
     "keywords": [
         "xml",
@@ -27,8 +25,29 @@
     ],
     "license": "MIT",
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "build": "tsc"
+        "build": "rm -rf ./dist && tsc --emitDeclarationOnly && bun run ./app.build.ts",
+        "test": "tsc -p ./src/test && bun test ./src/test",
+        "bench": "tsc -p ./bench && bun run ./bench/index.ts",
+        "prepublishOnly": "bun run test && bun run build"
     },
-    "type": "module"
+    "type": "module",
+    "files": [
+        "./dist"
+    ],
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.cts",
+                "default": "./dist/index.cjs"
+            }
+        },
+        "./package.json": "./package.json"
+    },
+    "sideEffects": false,
+    "module": "./dist/index.mjs"
 }
